@@ -91,7 +91,7 @@ const Home = () => {
       </section>
 
       {/* Deep Dives */}
-      <section className="mt-10">
+      {/* <section className="mt-10">
         <h2 className="text-[32px] text-accent font-semibold">Deep Dives</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
@@ -109,7 +109,7 @@ const Home = () => {
             </Link>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* ================= GALLERY SECTION ================= */}
       <section className="mt-20">
@@ -121,22 +121,18 @@ const Home = () => {
 
           {[
             {
-              title: "LinkedIn Carousel Design",
               image: "/gallery1.jpeg",
               className: "absolute top-10 left-[15%] rotate-[-6deg]",
             },
             {
-              title: "Mobile App UI Concept",
               image: "/gallery2.jpeg",
               className: "absolute top-40 left-[35%] rotate-[8deg]",
             },
             {
-              title: "Dashboard UI Layout",
               image: "/gallery3.jpeg",
               className: "absolute top-20 right-[20%] rotate-[4deg]",
             },
             {
-              title: "Landing Page Design",
               image: "/gallery4.jpeg",
               className: "absolute top-60 left-[25%] rotate-[-8deg]",
             },
@@ -146,17 +142,14 @@ const Home = () => {
               className: "absolute top-32 right-[35%] rotate-[10deg]",
             },
             {
-              title: "E-commerce UI Concept",
               image: "/gallery6.jpeg",
               className: "absolute top-48 left-[45%] rotate-[-4deg]",
             },
             {
-              title: "E-commerce UI Concept",
               image: "/gallery7.jpeg",
               className: "absolute top-48 left-[45%] rotate-[-4deg]",
             },
             {
-              title: "E-commerce UI Concept",
               image: "/gallery8.jpeg",
               className: "absolute top-48 left-[45%] rotate-[-4deg]",
             },
