@@ -25,7 +25,7 @@ const Footer = () => {
       </div>
 
       <p className="mt-6 text-xs text-foreground text-center sm:text-left">
-        Made with ❤️ by Mohd Altaf
+        Made with ❤️ by Mohd Aftab
       </p>
     </div>
   );

@@ -1,5 +1,5 @@
-import React from 'react';
-import { Github, Linkedin, Globe } from 'lucide-react';
+import React from "react";
+import { Github, Linkedin, Globe } from "lucide-react";
 
 const Aboutme = () => {
   return (
@@ -8,15 +8,15 @@ const Aboutme = () => {
         {/* Profile Image Section */}
         <div className="flex-shrink-0 mb-6 md:mb-0 flex flex-col items-start">
           <img
-            src="https://avatars.githubusercontent.com/u/178491093?s=400&u=30d95bf24f96f67de28b565772c894790c4398f2&v=4"
-            className="w-64 h-64 object-cover rounded-lg shadow-md border-2 border-primary-foreground"
-            alt="Mohd Altaf"
+            src="/aftab.jpeg"
+            className="w-44 h-54 object-cover rounded-lg shadow-md border-2 border-primary-foreground"
+            alt="Mohd Aftab"
           />
 
           {/* Social Links */}
           <div className="mt-4 hidden md:block space-y-2 text-center">
             <a
-              href="https://www.linkedin.com/in/reachmohdaltaf"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-primary-foreground hover:underline"
@@ -24,7 +24,7 @@ const Aboutme = () => {
               <Linkedin size={18} /> LinkedIn
             </a>
             <a
-              href="https://github.com/reachmohdaltaf"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-primary-foreground hover:underline"
@@ -32,52 +32,54 @@ const Aboutme = () => {
               <Github size={18} /> GitHub
             </a>
             <a
-              href="https://adowise.com"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-primary-foreground hover:underline"
             >
-              <Globe size={18} /> Adowise.com
+              <Globe size={18} /> Portfolio
             </a>
           </div>
         </div>
 
-        {/* Content beside and below image */}
+        {/* Content Section */}
         <div className="flex-1">
-          <h1 className="text-4xl font-bold text-primary-foreground mb-2">Mohd Altaf</h1>
+          <h1 className="text-4xl font-bold text-primary-foreground mb-2">
+            Mohd Aftab
+          </h1>
           <p className="text-lg text-muted-foreground mb-4">
-            MERN Stack Developer & Founder of{" "}
-            <span className="text-primary-foreground font-semibold">Adowise.com</span>
+            Technical Content Writer & Social Media Content Creator
           </p>
 
           <p className="text-lg mb-4">
-            I'm a passionate full-stack web developer with deep expertise in MongoDB, Express.js, React, and Node.js.
-            I focus on building scalable, user-friendly applications and am always exploring modern technologies to
-            improve my work.
+            I specialize in creating structured technical blogs, LinkedIn
+            posts, and educational social media content focused on technology
+            and digital tools. My goal is to simplify complex concepts and make
+            them accessible and engaging for learners and professionals.
           </p>
 
           <p className="text-lg mb-4">
-            As the founder of{" "}
-            <span className="text-primary-foreground font-semibold">Adowise.com</span>, I’m on a mission to bridge the
-            gap between learners and mentors through a robust platform that enables 1:1 consultations, real-time
-            bookings, resume reviews, mock interviews, and more.
+            I design clean, modern social media creatives using Canva and build
+            educational carousels, short-form scripts, and UI-focused content
+            that supports audience growth and brand positioning.
           </p>
 
           <p className="text-lg mb-4">
-            I started my journey with a curiosity about how websites work, and that curiosity soon grew into a strong
-            passion for development. Today, I’m committed to building tools that solve real-world problems and empower
-            others.
+            Alongside content creation, I explore full-stack development
+            projects to maintain hands-on experience with modern web
+            technologies and better understand the topics I write about.
           </p>
 
           <p className="text-lg mb-4">
-            I enjoy creating side projects, experimenting with AI assistants, and improving app architecture. I also
-            take pride in clean code, modern UI/UX, and creating intuitive user experiences.
+            I focus on clarity, research-backed writing, visual consistency, and
+            delivering value-driven content that helps brands and individuals
+            grow their online presence.
           </p>
 
           <p className="text-lg mb-4">
-            Outside of coding, I like researching new trends, working on animated content like my character "Pappe,"
-            and spending time with family in Himachal Pradesh. I’m also active in tech communities and love connecting
-            with other developers.
+            Outside of work, I enjoy studying new digital trends, experimenting
+            with design formats, and continuously improving my communication and
+            content strategy skills.
           </p>
         </div>
       </div>

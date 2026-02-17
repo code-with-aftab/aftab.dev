@@ -1,100 +1,65 @@
 import { Button } from "@/components/ui/button";
 import React from "react";
-import { blogs } from "./content.js";
-import { techBlogs, projects } from "./content.js";
+import { blogs, techBlogs, deepDiveGroup1 } from "./content.js";
 import { Link } from "react-router-dom";
-import { Card, CardContent, CardHeader } from "@/components/ui/card.jsx";
-import { deepDiveGroup1 } from "./content.js";
-import { Plus } from "lucide-react";
-
-
-
-
-
-
-
+import {
+  DraggableCardBody,
+  DraggableCardContainer,
+} from "@/components/ui/draggable-card";
 
 const Home = () => {
   return (
-    <div className="text-foreground flex flex-col justify-center px-1 ">
+    <div className="text-foreground flex flex-col justify-center px-1">
+
       {/* Hero Section */}
-      <section className=" flex items-center">
+      <section className="flex items-center">
         <div>
-          <h1 className="md:text-[2.7rem] text-[2.2rem] text-accent font-bold">Hey, I'm Altaf!</h1>
+          <h1 className="md:text-[2.7rem] text-[2.2rem] text-accent font-bold">
+            Hey, I'm Aftab!
+          </h1>
+
           <p className="mt-4 text-[17px]">
-            I'm a MERN Stack Developer with a focus on building full-stack web applications using MongoDB, Express.js, React, and Node.js. I've been working on real-world projects since 2019{" "}
-            <span className="text-primary-foreground hover:underline">
-               writing on this blog
-            </span>{" "}
-            for the past decade. <br /> <br />  to document my journey and share insights from my development experience. I enjoy exploring new web technologies, optimizing user interfaces, building project architectures, and continuously learning to improve my skills.
+            I work at the intersection of UI/UX design and technical content creation,
+            crafting visually structured, user-focused digital experiences.
+            <br /><br />
+            With a strong understanding of layout, readability, and engagement,
+            I design clean UI-based educational carousels, write structured tech blogs,
+            and create professional social media content.
           </p>
+
           <div className="mt-8 gap-4 flex">
-            <Link to={'/me'}><Button size={"xl"} variant={"secondary"}>
-              About me
-            </Button></Link>
-           <Link to={'/newsletter'}> <Button size={"xl"} variant={"secondary"}>
-              Newsletter
-            </Button> 
+            <Link to={"/me"}>
+              <Button size={"xl"} variant={"secondary"}>
+                About me
+              </Button>
+            </Link>
+            <Link to={"/newsletter"}>
+              <Button size={"xl"} variant={"secondary"}>
+                Newsletter
+              </Button>
             </Link>
           </div>
         </div>
+
         <div className="hidden md:flex items-center justify-center w-full h-full">
-          <img src="/turtle.png" className="md:h-44  h-44 lg:h-52" alt="" />
+          <img src="/image.png" className="md:h-44 h-44 lg:h-52" alt="" />
         </div>
       </section>
 
       {/* Notes Section */}
       <section className="mt-10">
-        <div>
-          <div className="flex items-center justify-between">
-            <h2 className="text-[32px] text-accent font-semibold">Notes</h2>
-            <Button variant={""} className={'underline'}>See All</Button>
-          </div>
-          <p className="mt-2 text-[16px]">
-            Personal notes about life, music, projects, and everything else.
-          </p>
-        </div>
-        <div className="mt-8 flex flex-col gap-0">
-          {blogs.slice(0, 3).map((blog, index) => (
-            <Link key={blog.id} to={`/blog/${blog.slug}`}>
-              <div className="hover:bg-muted hover:text-accent px-3 flex flex-col justify-center shadow-sm rounded-3xl cursor-pointer">
-                <p className="flex items-center mt-4 gap-2">
-                  {index === 0 && (
-                    <Button variant={"secondary"} className="h-4 text-xs">
-                      ✨new
-                    </Button>
-                  )}
-                  <span className="text-primary-foreground font-semibold text-[16px]">
-                    {blog.title}
-                  </span>
-                </p>
-                <p className="mb-4 ">{blog.date}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <h2 className="text-[32px] text-accent font-semibold">Notes</h2>
+        <p className="mt-2 text-[16px]">
+          Thoughts, insights, creative ideas, and reflections.
+        </p>
 
-      {/* Tech Blogs Section */}
-      <section className=" mt-10">
-        <div>
-          <h2 className="text-[32px] text-accent font-semibold">Tech Blogs</h2>
-          <p className="mt-2 text-[16px]">Guides, references, and tutorials.</p>
-        </div>
         <div className="mt-8 flex flex-col gap-0">
-          {techBlogs.slice(0, 3).map((blog, index) => (
-            <Link key={blog.id} to={`/tech/${blog.slug}`}>
+          {blogs.slice(0, 3).map((blog) => (
+            <Link key={blog.id} to={`/blog/${blog.slug}`}>
               <div className="hover:bg-muted px-3 flex flex-col justify-center shadow-sm rounded-3xl cursor-pointer">
-                <p className="flex items-center mt-4 gap-2">
-                  {index === 0 && (
-                    <Button variant={"secondary"} className="h-4 text-xs">
-                      ✨new
-                    </Button>
-                  )}
-                  <span className="text-primary-foreground font-semibold text-[16px]">
-                    {blog.title}
-                  </span>
-                </p>
+                <span className="text-primary-foreground font-semibold text-[16px] mt-4">
+                  {blog.title}
+                </span>
                 <p className="mb-4">{blog.date}</p>
               </div>
             </Link>
@@ -102,86 +67,123 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Deep Dives Section */}
+      {/* Tech Blogs Section */}
       <section className="mt-10">
-        <h1 className="text-[32px] text-accent font-semibold">Deep Dives</h1>
-        <p className="mt-2 text-[16px]">In-depth articles and explorations.</p>
-        <div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-            {deepDiveGroup1.map((blog, index) => (
-              <Link key={blog.id} to={`/deep-dive/${blog.slug}`}>
-                <div className="hover:bg-muted px-3 flex flex-col justify-center shadow-sm rounded-md bg-secondary border border-gray-700 cursor-pointer">
-                  <p className="flex items-center mt-4 gap-2">
-                    
-                    <span className="text-acccent font-semibold h-14 flex gap-3 justify-center items-center text-[16px]">
-                      <img src={blog.img} className="h-8" alt="" />{blog.title}
-                    </span>
-                  </p>
-                  <p className="mb-4">{blog.date}</p>
+        <h2 className="text-[32px] text-accent font-semibold">
+          Technical Blogs
+        </h2>
+        <p className="mt-2 text-[16px]">
+          Structured design insights and UX breakdowns.
+        </p>
+
+        <div className="mt-8 flex flex-col gap-0">
+          {techBlogs.slice(0, 3).map((blog) => (
+            <Link key={blog.id} to={`/tech/${blog.slug}`}>
+              <div className="hover:bg-muted px-3 flex flex-col justify-center shadow-sm rounded-3xl cursor-pointer">
+                <span className="text-primary-foreground font-semibold text-[16px] mt-4">
+                  {blog.title}
+                </span>
+                <p className="mb-4">{blog.date}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Deep Dives */}
+      <section className="mt-10">
+        <h2 className="text-[32px] text-accent font-semibold">Deep Dives</h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+          {deepDiveGroup1.map((blog) => (
+            <Link key={blog.id} to={`/deep-dive/${blog.slug}`}>
+              <div className="hover:bg-muted px-3 shadow-sm rounded-md bg-secondary border border-gray-700 cursor-pointer">
+                <div className="flex items-center gap-3 mt-4">
+                  <img src={blog.img} className="h-8" alt="" />
+                  <span className="font-semibold text-[16px]">
+                    {blog.title}
+                  </span>
                 </div>
-              </Link>
-            ))}
-          </div>
+                <p className="mb-4">{blog.date}</p>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
+      {/* ================= GALLERY SECTION ================= */}
+      <section className="mt-20">
+        <h2 className="text-[32px] text-accent font-semibold mb-8">
+          Gallery
+        </h2>
 
+        <DraggableCardContainer className="relative flex min-h-[650px] w-full items-center justify-center overflow-hidden">
 
-      <section className="projects  py-6">
-        <div>
-          <h3 className="text-[32px] text-accent font-semibold mb-6">
-            Projects
-          </h3>
+          {[
+            {
+              title: "LinkedIn Carousel Design",
+              image: "/gallery1.jpeg",
+              className: "absolute top-10 left-[15%] rotate-[-6deg]",
+            },
+            {
+              title: "Mobile App UI Concept",
+              image: "/gallery2.jpeg",
+              className: "absolute top-40 left-[35%] rotate-[8deg]",
+            },
+            {
+              title: "Dashboard UI Layout",
+              image: "/gallery3.jpeg",
+              className: "absolute top-20 right-[20%] rotate-[4deg]",
+            },
+            {
+              title: "Landing Page Design",
+              image: "/gallery4.jpeg",
+              className: "absolute top-60 left-[25%] rotate-[-8deg]",
+            },
+            {
+              title: "Me",
+              image: "/aftab2.jpeg",
+              className: "absolute top-32 right-[35%] rotate-[10deg]",
+            },
+            {
+              title: "E-commerce UI Concept",
+              image: "/gallery6.jpeg",
+              className: "absolute top-48 left-[45%] rotate-[-4deg]",
+            },
+            {
+              title: "E-commerce UI Concept",
+              image: "/gallery7.jpeg",
+              className: "absolute top-48 left-[45%] rotate-[-4deg]",
+            },
+            {
+              title: "E-commerce UI Concept",
+              image: "/gallery8.jpeg",
+              className: "absolute top-48 left-[45%] rotate-[-4deg]",
+            },
+          ].map((item, index) => (
+            <DraggableCardBody
+              key={index}
+              className={`${item.className}
+                bg-white dark:bg-zinc-900
+                border border-gray-200 dark:border-zinc-700
+                shadow-xl dark:shadow-black/40
+                rounded-xl p-3
+                transition-all duration-300`}
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="pointer-events-none relative z-10 h-72 w-72 object-cover rounded-lg"
+              />
+              <h3 className="mt-4 text-center text-lg font-semibold text-gray-800 dark:text-gray-200">
+                {item.title}
+              </h3>
+            </DraggableCardBody>
+          ))}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-           {projects.map((project) => (
-  <Card key={project.id}>
-    <CardContent>
-      <div className="flex flex-col gap-1">
-        <p className="text-sm">{project.year}</p>
-        <Link
-          to={`/projects/${project.id}`} // Update this line to use the project ID
-          className="text-primary-foreground font-semibold hover:underline"
-        >
-          {project.title}
-        </Link>
-        <p className="card description">{project.description}</p>
-      </div>
-      <div className="flex gap-4 mt-4">
-        <Link to={`/projects/${project.id}`}> {/* Update this line too */}
-          <Button size="sm" variant="secondary">
-            Article
-          </Button>
-        </Link>
-        <a
-          href={project.demoLink}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Button size="sm" variant="secondary">
-            Demo
-          </Button>
-        </a>
-      </div>
-    </CardContent>
-  </Card>
-))}
- <Card >
-    <CardContent>
-      <div className="flex  items-center gap-1">
-
-
-      <Link to={"/projects"} className="text-sm">See More <Plus/></Link>
-
-
-      
-      </div>
-     
-    </CardContent>
-  </Card>
-          </div>
-        </div>
+        </DraggableCardContainer>
       </section>
+
     </div>
   );
 };
